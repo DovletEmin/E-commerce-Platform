@@ -4,7 +4,7 @@
  * Following Repository Pattern and Adapter Pattern
  */
 
-import { Pool, PoolClient } from 'pg';
+import { Pool } from 'pg';
 import { User, UserProps } from '../../domain/entities/User';
 import { IUserRepository, UserFilters } from '../../domain/repositories/IUserRepository';
 
@@ -151,20 +151,20 @@ export class PostgresUserRepository implements IUserRepository {
    * Map database row to User entity
    * Private helper method following Single Responsibility
    */
-  private mapToEntity(row: any): User {
+  private mapToEntity(row: Record<string, unknown>): User {
     const props: UserProps = {
-      id: row.id,
-      email: row.email,
-      passwordHash: row.password_hash,
-      firstName: row.first_name,
-      lastName: row.last_name,
-      role: row.role,
-      isActive: row.is_active,
-      emailVerified: row.email_verified,
-      loginAttempts: row.login_attempts,
-      lockedUntil: row.locked_until,
-      createdAt: row.created_at,
-      updatedAt: row.updated_at,
+      id: row.id as string,
+      email: row.email as string,
+      passwordHash: row.password_hash as string,
+      firstName: row.first_name as string,
+      lastName: row.last_name as string,
+      role: row.role as string,
+      isActive: row.is_active as boolean,
+      emailVerified: row.email_verified as boolean,
+      loginAttempts: row.login_attempts as number,
+      lockedUntil: row.locked_until as Date | null,
+      createdAt: row.created_at as Date,
+      updatedAt: row.updated_at as Date,
     };
 
     return User.fromPersistence(props);

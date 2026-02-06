@@ -45,7 +45,7 @@ export class App {
     this.app.use('/api/', limiter);
 
     // Request logging
-    this.app.use((req: Request, res: Response, next: NextFunction) => {
+    this.app.use((req: Request, _res: Response, next: NextFunction) => {
       console.log(`${req.method} ${req.path}`, {
         ip: req.ip,
         userAgent: req.get('user-agent'),
@@ -56,7 +56,7 @@ export class App {
 
   private setupRoutes(): void {
     // Health check
-    this.app.get('/health', (req: Request, res: Response) => {
+    this.app.get('/health', (_req: Request, res: Response) => {
       res.status(200).json({
         success: true,
         service: 'auth-service',
@@ -73,7 +73,7 @@ export class App {
     this.app.use('/api/auth', authRoutes.getRouter());
 
     // 404 handler
-    this.app.use((req: Request, res: Response) => {
+    this.app.use((_req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         error: 'Route not found',
@@ -83,7 +83,7 @@ export class App {
 
   private setupErrorHandling(): void {
     // Global error handler
-    this.app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+    this.app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
       console.error('Unhandled error:', err);
 
       res.status(500).json({

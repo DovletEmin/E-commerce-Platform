@@ -48,8 +48,6 @@ export interface PaymentResult {
  * Concrete implementation for Stripe payments
  */
 export class StripePaymentStrategy implements IPaymentStrategy {
-  constructor(private readonly apiKey: string) {}
-
   getName(): string {
     return 'Stripe';
   }
@@ -115,11 +113,6 @@ export class StripePaymentStrategy implements IPaymentStrategy {
  * Concrete implementation for PayPal payments
  */
 export class PayPalPaymentStrategy implements IPaymentStrategy {
-  constructor(
-    private readonly clientId: string,
-    private readonly clientSecret: string,
-  ) {}
-
   getName(): string {
     return 'PayPal';
   }
@@ -200,7 +193,7 @@ export class CreditCardPaymentStrategy implements IPaymentStrategy {
       console.log(`Processing credit card payment for amount: ${payment.amount}`);
 
       // Simulate card processing
-      const { cardNumber, cvv, expiryDate } = paymentDetails;
+      const { cardNumber } = paymentDetails;
 
       // In real implementation:
       // - Tokenize card details

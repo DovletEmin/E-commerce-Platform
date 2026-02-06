@@ -49,10 +49,9 @@ Thumbs.db
 .gitlab-ci.yml
 azure-pipelines.yml
 
-# Other
+# Other (exclude only development-specific config)
 .editorconfig
 .prettierrc
 .eslintrc.js
-tsconfig.json
 jest.config.js
 nodemon.json

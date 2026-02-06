@@ -24,7 +24,7 @@ export class Result<T> {
   }
 
   static fail<T>(error: string): Result<T> {
-    return new Result(false, undefined, error);
+    return new Result<T>(false, undefined, error);
   }
 }
 
@@ -100,7 +100,6 @@ export class LoginUserUseCase {
       // Constant-time check to prevent timing attacks
       // Always hash password even if user doesn't exist
       const dummyHash = '$2a$12$dummyhashtopreventtimingattack1234567890123456789012';
-      const passwordToCheck = user ? user.passwordHash : dummyHash;
       
       if (!user) {
         // Hash password anyway to prevent timing attack

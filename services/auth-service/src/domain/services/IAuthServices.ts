@@ -3,8 +3,6 @@
  * Define contracts for domain services
  */
 
-import { User } from '../entities/User';
-
 /**
  * Password hashing service interface
  * Abstraction for password encryption

@@ -21,7 +21,7 @@ export class DatabaseConnection {
         console.log('Database connected successfully');
       });
 
-      DatabaseConnection.instance.on('error', (err) => {
+      DatabaseConnection.instance.on('error', (err: Error) => {
         console.error('Unexpected database error:', err);
       });
     }

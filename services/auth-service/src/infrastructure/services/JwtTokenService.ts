@@ -24,7 +24,7 @@ export class JwtTokenService implements ITokenService {
       expiresIn: this.accessTokenExpiry,
       issuer: 'auth-service',
       audience: 'ecommerce-api',
-    });
+    } as jwt.SignOptions);
   }
 
   generateRefreshToken(userId: string): string {
@@ -32,7 +32,7 @@ export class JwtTokenService implements ITokenService {
       expiresIn: this.refreshTokenExpiry,
       issuer: 'auth-service',
       audience: 'ecommerce-api',
-    });
+    } as jwt.SignOptions);
   }
 
   verifyAccessToken(token: string): TokenPayload {

@@ -70,27 +70,27 @@ export abstract class BaseOrderState implements IOrderState {
   abstract getStatus(): OrderStatus;
   abstract canTransitionTo(status: OrderStatus): boolean;
 
-  confirm(order: Order): void {
+  confirm(_order: Order): void {
     throw new Error(`Cannot confirm order in ${this.getStatus()} state`);
   }
 
-  process(order: Order): void {
+  process(_order: Order): void {
     throw new Error(`Cannot process order in ${this.getStatus()} state`);
   }
 
-  ship(order: Order): void {
+  ship(_order: Order): void {
     throw new Error(`Cannot ship order in ${this.getStatus()} state`);
   }
 
-  deliver(order: Order): void {
+  deliver(_order: Order): void {
     throw new Error(`Cannot deliver order in ${this.getStatus()} state`);
   }
 
-  cancel(order: Order): void {
+  cancel(_order: Order): void {
     throw new Error(`Cannot cancel order in ${this.getStatus()} state`);
   }
 
-  refund(order: Order): void {
+  refund(_order: Order): void {
     throw new Error(`Cannot refund order in ${this.getStatus()} state`);
   }
 }
@@ -217,7 +217,7 @@ export class RefundedOrderState extends BaseOrderState {
     return OrderStatus.REFUNDED;
   }
 
-  canTransitionTo(status: OrderStatus): boolean {
+  canTransitionTo(_status: OrderStatus): boolean {
     return false; // Final state, no transitions allowed
   }
 }
